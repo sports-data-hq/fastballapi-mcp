@@ -17,7 +17,7 @@ Baseball analysis skills on FastballAPI: game previews, player and team research
 
 ## Data it sends
 
-The skills call the FastballAPI MCP server at `mcp.fastballapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your FastballAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your FastballAPI account; a free key at https://fastballapi.com/signup includes monthly credits.
+The skills call the FastballAPI MCP server at `mcp.fastballapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your FastballAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your FastballAPI account; a free key at https://fastballapi.com/signup?utm_source=github&utm_medium=plugin-readme&utm_campaign=mlb-data includes monthly credits.
 
 Privacy policy: https://fastballapi.com/privacy
 
