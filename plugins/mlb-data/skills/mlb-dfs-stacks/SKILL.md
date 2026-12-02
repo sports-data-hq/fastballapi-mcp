@@ -11,7 +11,7 @@ metadata:
 MLB DFS is stack-driven: runs come in clusters, so hitters from one lineup share an outcome. Team choice starts with the market's expected runs for each side. This skill derives the implied team totals, projects each hitter and starter from the market's medians, and builds under the cap. Batting orders and probable pitchers are not in the data, so they come from the user's file.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server. `season` is the calendar year. Player ids come from `search_players(name)` (1 cr).
 - Required from the user: the salary file with positions and, if available, batting order and the opposing starter; the cap, the roster slots and the scoring (DraftKings classic is usually 2 P, C, 1B, 2B, 3B, SS, 3 OF at 50,000). Confirm what the site uses.
 - Batting orders and probable pitchers are not in the data. Never state a lineup spot or a starter unless the user's file or message gives it; ask them to paste lineups once posted.

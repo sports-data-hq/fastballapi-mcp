@@ -11,7 +11,7 @@ metadata:
 A pitcher's results can change for luck or for skill. Pitch-level changes (what he throws, how hard, how often it misses bats) are the evidence for skill. This skill compares them across seasons and across starts using FastballAPI pitch data.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server (`https://mcp.fastballapi.com/mcp`). Call them; never fill in a number from memory.
 - `season` is the calendar year. Players by `search_players(name)` (1 cr). Pitch rows exist for about 98% of games in 2015-2017 and every game from 2018; check the season before comparing.
 - `get_pitch_mix(pitcher_id, season)` returns each pitch type's usage, average and top velocity, whiff rate per swing and ball rate. `get_pitches(pitcher_id, season, pitch_type)` returns every pitch with count, type, velocity, location and result.

@@ -11,7 +11,7 @@ metadata:
 Results move faster than skills. This skill flags hitters and pitchers whose results sit far from the rates that stabilise sooner, using only fields FastballAPI returns, and says what each flag does and does not show.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server (`https://mcp.fastballapi.com/mcp`). Call them; never fill in a number from memory.
 - `season` is the calendar year. Teams accept abbreviations (`list_teams`, 1 cr); players by `search_players(name)` (1 cr).
 - The API does not return xwOBA, exit velocity, launch angle or FIP. Do not quote them. Plate appearances carry the result, the batted-ball trajectory and location, run value and our win probability; the metrics below are computed from those and labelled as computed.

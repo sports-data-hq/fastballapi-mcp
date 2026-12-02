@@ -11,7 +11,7 @@ metadata:
 Waivers in baseball are won on playing time first: a hitter with four plate appearances a game and a decent bat beats a better bat who sits against lefties. This skill ranks the user's candidates by plate appearances, then by quality, and flags small samples.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server. `season` is the calendar year. Player ids come from `search_players(name)` (1 cr).
 - Roster percentage and who is available are not in the data. Ask the user for the names or their free-agent list; otherwise report league-wide risers and say availability is unchecked.
 - Probable starters and batting orders are not in the data; lineup spot comes from the game logs only (when a player has batted at the top, say so from the logs).

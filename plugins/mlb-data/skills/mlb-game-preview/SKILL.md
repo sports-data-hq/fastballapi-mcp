@@ -11,7 +11,7 @@ metadata:
 A one-page preview of a single game from live FastballAPI calls. Baseball means MLB unless the user names college baseball (`league: "ncaabase"`).
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server (`https://mcp.fastballapi.com/mcp`). Call them; never recall a number.
 - `season` is the calendar year. Teams accept abbreviations (`list_teams`, 1 cr).
 - Probable starters are not in the schedule. If the user names them, profile them; otherwise say the starters are not confirmed in the data.

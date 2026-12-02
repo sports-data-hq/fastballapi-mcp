@@ -11,7 +11,7 @@ metadata:
 How an MLB game's moneyline, run line and total changed before first pitch, by sportsbook, and what the alternate-line ladders look like. Information about the market only. College baseball uses `league: "ncaabase"`, but alternate ladders cover MLB only; the default league is `mlb`.
 
 ## Before you start
-- For anything across games, seasons or books, apply the sports-data-preflight checks first (ids from lookups, the season convention, one league, enough data).
+- For anything across games, seasons or books, apply the data checks in data-pipeline first (ids from lookups, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server. Lines move all day; always call, never recall.
 - Seasons are calendar years (2026). In the off-season there are no games to look at; say so and offer the last completed season's games instead.
 - Snapshots are our pre-game captures: once a day, and hourly for games in the next four days. By default a capture identical to the one before it is dropped (the latest is always kept), so a long gap means the line did not move. Pre-game only.

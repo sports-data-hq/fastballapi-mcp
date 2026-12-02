@@ -1,6 +1,6 @@
 ---
 name: mlb-player-props-research
-description: "Use when the user asks about MLB player prop lines as information: 'Skenes strikeout line tonight', 'how often does Judge go over his total bases', 'compare hits lines across books', 'did his K prop move', 'what's the home run price for Ohtani', 'is the outs recorded line high for this starter'. Shows lines by sportsbook, the player's record against his line with sample size, the pitcher's or batter's recent workload and matchup context, and line movement. Covers strikeouts, outs, hits, home runs, total bases and RBI. Never says which side to take. Not for game previews (see mlb-game-preview), pitch-mix changes (see mlb-pitcher-skill-change) or general odds math (see odds-market-analysis)."
+description: "Use when the user asks about MLB player prop lines as information: 'Skenes strikeout line tonight', 'how often does Judge go over his total bases', 'compare hits lines across books', 'did his K prop move', 'what's the home run price for Ohtani', 'is the outs recorded line high for this starter'. Shows lines by sportsbook, the player's record against his line with sample size, the pitcher's or batter's recent workload and matchup context, and line movement. Covers strikeouts, outs, hits, home runs, total bases and RBI. Never says which side to take. Not for game previews (see mlb-game-preview), pitch-mix changes (see mlb-pitcher-skill-change) or general odds math (see market-vs-model)."
 metadata:
   version: 2.2.0
   author: SportsDataHQ
@@ -11,7 +11,7 @@ metadata:
 A prop line is the market's estimate of one player's game. This skill lays it out and checks it against what the player did, with workload (pitch counts, innings, plate appearances) as the main context. It never recommends a side, a stake or a bet.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, enough data).
 - Tools come from the FastballAPI MCP server. Lines move all day and starters get scratched; always call, never recall.
 - Seasons are calendar years.
 

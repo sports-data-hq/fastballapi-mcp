@@ -11,7 +11,7 @@ metadata:
 Where a batter puts the ball in play, and what happens when he does. This skill reads FastballAPI's spray chart: balls in play by trajectory and by field, with hit rates and counts.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server (`https://mcp.fastballapi.com/mcp`). Call them; never fill in a number from memory.
 - `season` is the calendar year. Batters from `search_players(name)` (1 cr).
 - `get_spray_chart(batter_id, season, season_type)` (10 cr) returns balls in play by trajectory (ground ball, line drive, fly ball, pop-up) and by field (left, center, right), with hit rates. It counts the regular season and postseason together unless `season_type` is `regular` or `postseason`; `get_player`'s batting line is the regular season only, so pass `regular` when comparing the two.

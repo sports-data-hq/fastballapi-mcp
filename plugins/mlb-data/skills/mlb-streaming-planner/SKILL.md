@@ -11,7 +11,7 @@ metadata:
 Streaming is a scheduling problem: who plays how often, against whom, and where. This skill assembles the week from FastballAPI schedules and opponent numbers. It does not know probable starters or fantasy scoring, and says so.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server (`https://mcp.fastballapi.com/mcp`). Call them; never fill in a number from memory.
 - `season` is the calendar year. The schedule covers the next 1 to 30 days.
 - Probable starters are not in the data. Do not name who will pitch. If the user names a pitcher, profile him; otherwise show teams and opponents only. Two-start weeks cannot be confirmed from the data; say a team plays enough games for one and leave it there.

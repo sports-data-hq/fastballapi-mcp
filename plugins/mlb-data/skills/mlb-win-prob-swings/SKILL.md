@@ -11,7 +11,7 @@ metadata:
 A box score says who won; the plate-appearance log says when. This skill ranks one game's plate appearances by how far they moved our win probability.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the FastballAPI MCP server (`https://mcp.fastballapi.com/mcp`). Call them; never fill in a number from memory.
 - `season` is the calendar year. Game ids from `get_games(date or team, season)` (2 cr) or `get_schedule` (2 cr).
 - `get_plate_appearances(game_id)` (10 cr) returns the game in order with the base-out state before, the result, runs, the home team's win probability after the plate appearance (our model: inning, outs, runners, score, team ratings and the two starters) and our run value (RE24). Up to 1,000 rows a page.
