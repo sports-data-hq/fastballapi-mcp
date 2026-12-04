@@ -8,6 +8,51 @@
 
 Website: https://fastballapi.com?utm_source=github&utm_medium=readme&utm_campaign=fastballapi-mcp · Docs: https://fastballapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=fastballapi-mcp · Get a key: https://fastballapi.com/signup?utm_source=github&utm_medium=readme&utm_campaign=fastballapi-mcp
 
+## First call in plain Python
+
+No package needed: standard library only. Set `FASTBALLAPI_API_KEY` to your key (free at https://fastballapi.com/signup) and run this. `get_standings` costs 2 credits.
+
+```python
+import json, os, urllib.request
+
+req = urllib.request.Request(
+    "https://mcp.fastballapi.com/v1/get_standings",
+    data=json.dumps({"season": 2025}).encode(),
+    headers={"x-api-key": os.environ["FASTBALLAPI_API_KEY"], "content-type": "application/json"},
+)
+with urllib.request.urlopen(req) as resp:
+    data = json.load(resp)["data"]
+    print("credits left:", resp.headers["x-credits-remaining"])
+rows = next(v for v in data.values() if isinstance(v, list))
+for row in rows[:5]:
+    print(row)
+```
+
+Every tool works the same way: POST https://mcp.fastballapi.com/v1/<tool>, JSON in, `{"data": ...}` out, with `X-Credits-Used` and `X-Credits-Remaining` headers.
+
+## FastballAPI at a glance
+
+- MLB data and odds API: MLB since 2015 plus college: pitches, plate appearances, box scores, odds by book. REST and MCP.
+- 23 tools, every one on the free plan. Each call costs 1 to 10 credits; the table below has every price.
+- Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
+- MCP server: https://mcp.fastballapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
+- REST: POST https://mcp.fastballapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
+- Python: `pip install fastballapi`. JavaScript: `npm install fastballapi`
+- Pitch-by-pitch: Since 2015. Every pitch of every final game since 2018, with type, velocity, location and count; pitch counts match the box score to within 0.05% a season. 2015 to 2017 are included too, with about 98 to 99% of each season's pitches.
+- Run values: RE24. A run value on every plate appearance, from each season's own run expectancy table.
+- Sportsbook lines: 4 to 13 books. Each sportsbook's moneyline, run line and total, 4 to 13 books per game from 2015 to 2023 (about 4 in 2015, 10 in 2016 and 2017, 7 to 8 in 2018 to 2020 and 12 in 2021 to 2023), and opening and closing lines from 6 to 8 books per game since July 2020.
+
+| Credits | Tools |
+| --- | --- |
+| 1 | list_teams, search_players |
+| 2 | get_games, get_schedule, get_standings, get_injuries, get_ratings |
+| 5 | get_game, get_player, get_player_games, get_leaders, get_team_stats, get_pitch_mix, get_odds |
+| 10 | get_plate_appearances, get_pitches, get_spray_chart, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_alt_lines |
+
+- get_odds: 5 credits a call, 10 for its bulk form (a whole day, card or league).
+- get_player_props: 10 credits a game before it starts and 20 once it has been played (accounts opened before October 30 2026 pay 10 for every game).
+- get_prop_history: 10 credits for every 25 games already played that a call covers, and at least 10 a call (accounts opened before November 1 2026 pay 10 a call).
+
 ```
 You:    "What is Gerrit Cole's whiff rate by pitch type this season?"
 Claude: [calls get_pitch_mix]
